@@ -6,6 +6,7 @@ import type {
   BadgePayload,
   CallbarPayload,
   FieldMeta,
+  FieldSummary,
   GetFilesResponse,
   GoToRecordPayload,
   GoToViewPayload,
@@ -330,13 +331,13 @@ export class FireberryClientSDK<
     });
   }
 
-  private async getMetadataFields(objectType: ObjectType): Promise<string[]> {
+  private async getMetadataFields(objectType: ObjectType): Promise<FieldSummary[]> {
     const { data } = await this.sendMessageWithPromise({
       type: MESSAGE_TYPES.REQUEST,
       action: REQUEST_ACTIONS.GET_METADATA_FIELDS,
       objectType,
     });
-    return (data as unknown as { fields: string[] }).fields;
+    return (data as unknown as { fields: FieldSummary[] }).fields;
   }
 
   private async getMetadataField(objectType: ObjectType, fieldName: string): Promise<FieldMeta> {
@@ -475,6 +476,7 @@ export type {
   Data,
   FeaturePermission,
   FieldMeta,
+  FieldSummary,
   FieldType,
   FileMetadata,
   GetFilesResponse,
