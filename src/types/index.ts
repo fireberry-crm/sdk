@@ -246,6 +246,12 @@ type RegularFieldMeta = FieldMetaBase & {
 
 export type FieldMeta = LookUpFieldMeta | PicklistFieldMeta | RegularFieldMeta;
 
+export type FieldSummary = {
+  name: string;
+  label: string;
+  type: FieldType;
+};
+
 export type ObjectMeta = {
   type: number;
   name: string;
@@ -279,7 +285,7 @@ export type PermissionsData = {
 };
 
 export interface MetadataAPI {
-  getFields: (objectType: ObjectType) => Promise<string[]>;
+  getFields: (objectType: ObjectType) => Promise<FieldSummary[]>;
   getField: (objectType: ObjectType, fieldName: string) => Promise<FieldMeta>;
   getObjects: () => Promise<ObjectMeta[]>;
 }
